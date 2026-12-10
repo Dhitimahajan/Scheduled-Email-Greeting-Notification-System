@@ -1,0 +1,18 @@
+{
+  "name": "scheduled-email-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wisflux Tech Labs scheduled email internship assignment",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "local": "node scripts/local.js",
+    "test": "jest --runInBand",
+    "generate-sample": "node scripts/sample.js",
+    "make-admin": "node scripts/admin.js"
+  }
+}

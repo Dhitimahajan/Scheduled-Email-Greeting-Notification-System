@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: wisflux-email-greetings
+    runtime: node
+    plan: free
+    branch: main
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --omit=dev
+    startCommand: APP_BASE_URL="${APP_BASE_URL:-$RENDER_EXTERNAL_URL}" npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JOBS_ENABLED
+        value: 'false'
+      - key: DEFAULT_TIMEZONE
+        value: Asia/Kolkata
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
+      - key: UNSUBSCRIBE_SECRET
+        sync: false

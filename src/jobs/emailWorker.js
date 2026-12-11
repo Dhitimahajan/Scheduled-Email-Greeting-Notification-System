@@ -24,10 +24,11 @@ function transport() {
   });
 }
 const logKey = (job) => ({ scheduleId: job.scheduleId, contactId: job.contactId, runDate: job.runDate });
-async function claim(now) {
+async function claim(now, userId) {
   return transaction(async (session) => {
     const job = await Job.findOneAndUpdate(
       {
+        ...(userId ? { userId } : {}),
         $or: [
           { status: { $in: ['queued', 'retrying'] }, nextAttemptAt: { $lte: now } },
           { status: 'processing', lockUntil: { $lte: now } },
@@ -112,11 +113,11 @@ async function deliver(job, smtp) {
   // An SMTP acceptance and a MongoDB commit cannot be made atomic.
   await finish(job, 'sent');
 }
-async function batch(smtp) {
+async function batch(smtp, userId) {
   if (!smtp) return 0;
   let count = 0;
   for (; count < 50; count++) {
-    const job = await claim(new Date());
+    const job = await claim(new Date(), userId);
     if (!job) break;
     await deliver(job, smtp);
   }

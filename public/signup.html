@@ -1,15 +1,98 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#292d10"><title>Sign up · Wisflux Tech Labs</title><link rel="stylesheet" href="/css/style.css"><script type="module" src="/js/auth.js"></script></head>
-<body class="auth-body"><main class="auth-shell">
-<header class="auth-top"><span class="wordmark">Wisflux Tech Labs</span><nav aria-label="Account"><a href="/" >Log in</a><a href="/signup.html" aria-current="page">Sign up</a></nav></header>
-<div class="auth-layout"><section class="auth-intro"><div class="intro-copy"><p class="italic">Create account</p><h1>Get<br>started</h1>
-<p class="lead">Create your workspace to start scheduling personalized greetings and notifications.</p></div>
-<div class="workflow"><span><b>Create</b>Your message</span><span><b>Schedule</b>The right time</span><span><b>Deliver</b>Automatically</span></div></section>
-<section class="auth-card"><div><p class="eyebrow">Workspace registration</p><h2>Create an account</h2>
-<p class="subtitle">Set up your personal workspace.</p></div>
-<form id="auth" data-mode="signup"><label>Full name<input name="name" autocomplete="name" required maxlength="100" placeholder="Your full name"></label>
-<label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
-<label>Password<span class="password"><input name="password" type="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters, a letter and a number"><button type="button" class="show" aria-label="Show password"><i data-icon="eye"></i></button></span></label><label>Confirm password<span class="password"><input name="confirm" type="password" minlength="8" required autocomplete="new-password" placeholder="Enter your password"><button type="button" class="show" aria-label="Show confirm password"><i data-icon="eye"></i></button></span></label>
-<p id="notice" role="status" hidden></p><button class="primary wide" type="submit">Create account <span aria-hidden="true">→</span></button></form>
-<footer class="auth-foot"><span>Already have an account?</span><a href="/">Log in ↗</a></footer></section></div></main></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#292d10" />
+    <title>Sign up · Wisflux Tech Labs</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/auth.js"></script>
+  </head>
+  <body class="auth-body">
+    <main class="auth-shell">
+      <header class="auth-top">
+        <span class="wordmark">Wisflux Tech Labs</span>
+        <nav aria-label="Account">
+          <a href="/">Log in</a><a href="/signup.html" aria-current="page">Sign up</a>
+        </nav>
+      </header>
+      <div class="auth-layout">
+        <section class="auth-intro">
+          <div class="intro-copy">
+            <p class="italic">Create account</p>
+            <h1>Get<br />started</h1>
+            <p class="lead">
+              Create your workspace to start scheduling personalized greetings and notifications.
+            </p>
+          </div>
+          <div class="workflow">
+            <span><b>Create</b>Your message</span><span><b>Schedule</b>The right time</span
+            ><span><b>Deliver</b>Automatically</span>
+          </div>
+        </section>
+        <section class="auth-card">
+          <div>
+            <p class="eyebrow">Workspace registration</p>
+            <h2>Create an account</h2>
+            <p class="subtitle">Set up your personal workspace.</p>
+          </div>
+          <form id="auth" data-mode="signup">
+            <label
+              >Full name<input
+                name="name"
+                autocomplete="name"
+                required
+                maxlength="100"
+                placeholder="Your full name"
+            /></label>
+            <label
+              >Email address<input
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                maxlength="254"
+                placeholder="you@example.com"
+            /></label>
+            <label
+              >Password<span class="password"
+                ><input
+                  name="password"
+                  type="password"
+                  minlength="8"
+                  required
+                  autocomplete="new-password"
+                  placeholder="At least 8 characters, a letter and a number" /><button
+                  type="button"
+                  class="show"
+                  aria-label="Show password"
+                >
+                  <i data-icon="eye"></i></button></span></label
+            ><label
+              >Confirm password<span class="password"
+                ><input
+                  name="confirm"
+                  type="password"
+                  minlength="8"
+                  required
+                  autocomplete="new-password"
+                  placeholder="Enter your password" /><button
+                  type="button"
+                  class="show"
+                  aria-label="Show confirm password"
+                >
+                  <i data-icon="eye"></i></button></span
+            ></label>
+            <p id="notice" role="status" hidden></p>
+            <button class="primary wide" type="submit">
+              Create account <span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <footer class="auth-foot">
+            <span>Already have an account?</span><a href="/">Log in ↗</a>
+          </footer>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

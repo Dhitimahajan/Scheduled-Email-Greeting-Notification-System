@@ -1,15 +1,87 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#292d10"><title>Log in · Wisflux Tech Labs</title><link rel="stylesheet" href="/css/style.css"><script type="module" src="/js/auth.js"></script></head>
-<body class="auth-body"><main class="auth-shell">
-<header class="auth-top"><span class="wordmark">Wisflux Tech Labs</span><nav aria-label="Account"><a href="/" aria-current="page">Log in</a><a href="/signup.html" >Sign up</a></nav></header>
-<div class="auth-layout"><section class="auth-intro"><div class="intro-copy"><p class="italic">Log in</p><h1>Welcome<br>back</h1>
-<p class="lead">Access your workspace to manage contacts, templates, schedules and automated emails.</p></div>
-<div class="workflow"><span><b>Create</b>Your message</span><span><b>Schedule</b>The right time</span><span><b>Deliver</b>Automatically</span></div></section>
-<section class="auth-card"><div><p class="eyebrow">Workspace access</p><h2>How do you want<br>to log in?</h2>
-<p class="subtitle">Choose your role to access the right workspace.</p></div>
-<form id="auth" data-mode="login"><fieldset class="roles"><legend class="sr">Workspace role</legend><label class="role"><input type="radio" name="role" value="user" checked><span><i data-icon="user"></i><strong>User</strong><small>Manage your contacts, templates and schedules.</small></span></label><label class="role"><input type="radio" name="role" value="admin" ><span><i data-icon="shield"></i><strong>Admin</strong><small>Monitor users and system-wide activity.</small></span></label></fieldset>
-<label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
-<label>Password<span class="password"><input name="password" type="password"  required autocomplete="current-password" placeholder="Enter your password"><button type="button" class="show" aria-label="Show password"><i data-icon="eye"></i></button></span></label>
-<p id="notice" role="status" hidden></p><button class="primary wide" type="submit">Log in <span aria-hidden="true">→</span></button></form>
-<footer class="auth-foot"><span>Don’t have an account?</span><a href="/signup.html">Sign up ↗</a></footer></section></div></main></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#292d10" />
+    <title>Log in · Wisflux Tech Labs</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/auth.js"></script>
+  </head>
+  <body class="auth-body">
+    <main class="auth-shell">
+      <header class="auth-top">
+        <span class="wordmark">Wisflux Tech Labs</span>
+        <nav aria-label="Account">
+          <a href="/" aria-current="page">Log in</a><a href="/signup.html">Sign up</a>
+        </nav>
+      </header>
+      <div class="auth-layout">
+        <section class="auth-intro">
+          <div class="intro-copy">
+            <p class="italic">Log in</p>
+            <h1>Welcome<br />back</h1>
+            <p class="lead">
+              Access your workspace to manage contacts, templates, schedules and automated emails.
+            </p>
+          </div>
+          <div class="workflow">
+            <span><b>Create</b>Your message</span><span><b>Schedule</b>The right time</span
+            ><span><b>Deliver</b>Automatically</span>
+          </div>
+        </section>
+        <section class="auth-card">
+          <div>
+            <p class="eyebrow">Workspace access</p>
+            <h2>How do you want<br />to log in?</h2>
+            <p class="subtitle">Choose your role to access the right workspace.</p>
+          </div>
+          <form id="auth" data-mode="login">
+            <fieldset class="roles">
+              <legend class="sr">Workspace role</legend>
+              <label class="role"
+                ><input type="radio" name="role" value="user" checked /><span
+                  ><i data-icon="user"></i><strong>User</strong
+                  ><small>Manage your contacts, templates and schedules.</small></span
+                ></label
+              ><label class="role"
+                ><input type="radio" name="role" value="admin" /><span
+                  ><i data-icon="shield"></i><strong>Admin</strong
+                  ><small>Monitor users and system-wide activity.</small></span
+                ></label
+              >
+            </fieldset>
+            <label
+              >Email address<input
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                maxlength="254"
+                placeholder="you@example.com"
+            /></label>
+            <label
+              >Password<span class="password"
+                ><input
+                  name="password"
+                  type="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Enter your password" /><button
+                  type="button"
+                  class="show"
+                  aria-label="Show password"
+                >
+                  <i data-icon="eye"></i></button></span
+            ></label>
+            <p id="notice" role="status" hidden></p>
+            <button class="primary wide" type="submit">Log in <span aria-hidden="true">→</span></button>
+          </form>
+          <footer class="auth-foot">
+            <span>Don’t have an account?</span><a href="/signup.html">Sign up ↗</a>
+          </footer>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -5,15 +5,16 @@
   "description": "Wisflux Tech Labs scheduled email internship assignment",
   "main": "src/server.js",
   "engines": {
-    "node": ">=22.13"
+    "node": ">=24.9.0 <25"
   },
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "local": "node scripts/local.js",
-    "test": "jest --runInBand",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
     "generate-sample": "node scripts/sample.js",
-    "make-admin": "node scripts/admin.js"
+    "make-admin": "node scripts/admin.js",
+    "local:stop": "node scripts/local.js --stop"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

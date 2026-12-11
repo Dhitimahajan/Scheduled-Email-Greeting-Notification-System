@@ -4,9 +4,10 @@ const { Schedule, Contact, Template, Job, EmailLog, transaction } = require('../
 const { occurrence, localDay } = require('../services/timing');
 const { log } = require('../config');
 const lease = () => new Date(Date.now() + 120000);
-async function acquire(now, owner) {
+async function acquire(now, owner, userId) {
   return transaction(async (session) => {
     const doc = await Schedule.findOne({
+      ...(userId ? { userId } : {}),
       $and: [
         { $or: [{ lockUntil: null }, { lockUntil: { $lte: now } }] },
         {
@@ -112,10 +113,10 @@ async function enqueue(schedule, owner, now) {
   await Schedule.updateOne({ _id: schedule._id, lockOwner: owner }, { $set: update });
   log.info('Occurrence queued', { schedule: String(schedule._id), queued });
 }
-async function tick(now = new Date()) {
+async function tick(now = new Date(), userId) {
   for (let i = 0; i < 100; i++) {
     const owner = randomUUID();
-    const schedule = await acquire(now, owner);
+    const schedule = await acquire(now, owner, userId);
     if (!schedule) break;
     try {
       await enqueue(schedule, owner, now);

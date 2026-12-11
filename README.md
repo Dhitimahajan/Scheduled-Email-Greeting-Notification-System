@@ -25,6 +25,8 @@ On a fresh checkout, run `npm.cmd ci` first. The first local start or test run d
 
 ## Configuration
 
+For the Render Free service settings, GitHub preparation, environment variables, and hosted SMTP connectivity check, see the [Render deployment guide](docs/render-deployment.md).
+
 Copy `.env.example` to `.env` for your own values. Keep private values in the local file or the hosting provider's secret settings. Restart the server after a change.
 
 | Variables | Purpose |
@@ -39,7 +41,11 @@ Copy `.env.example` to `.env` for your own values. Keep private values in the lo
 
 **Mailtrap.** Open your Email Sandbox inbox, copy its SMTP username and password into the local environment, restart, and send one small test run. This project accepts only the sandbox SMTP host. [Mailtrap setup](https://docs.mailtrap.io/email-sandbox/setup)
 
-**Atlas.** Create a database user with read/write access to the application database, allow the app's outgoing IP in Network Access, and copy the driver connection string including the database name to `MONGODB_URI`. Generate each signing value with `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`. Start the configured app with `npm.cmd start`. [Atlas application connections](https://www.mongodb.com/docs/atlas/connect-your-application/)
+**Atlas connectivity check.** Keep the local launcher on its existing `.env`. Put the Atlas driver URI in `.env.atlas` on the `MONGODB_URI=` line. Include the application database name in the URI path. The prepared Atlas file has its own signing keys, empty SMTP credentials and `JOBS_ENABLED=false`. Both private files are Git-ignored.
+
+From the project folder, run `node scripts/verify-atlas.js`. It uses the existing Mongoose connection and schemas to initialize and verify the six collections and indexes, exercises a read transaction, checks the database user's reported roles and calls the actual Express health route on loopback. It creates no application records. If Atlas restricts role introspection, check Database Access for a single `readWrite` grant on the application database and restrict the database user to WisfluxCluster where available. [Atlas application connections](https://www.mongodb.com/docs/atlas/connect-your-application/)
+
+**Initial hosting settings.** For a free web demo, use Node 24, build with `npm ci --omit=dev`, start with `npm start` and use `/health` as the health path. Set the Atlas URI and independent signing keys in the host's private environment, `NODE_ENV=production`, `APP_BASE_URL` to the actual public HTTPS origin and `JOBS_ENABLED=false`. Let the host supply its port. Before the first hosted check, authorize the host's outbound IP or published egress range in Atlas. Keep SMTP credentials unset until mail testing is authorized. The free-host scheduling limitations are described below.
 
 **Administrator access.** Register the intended account first. With the local app running, use `npm.cmd run make-admin -- your-account@example.com --local`. For a configured Atlas database, omit `--local`. Log in again and select Admin. An administrator choosing User receives a personal workspace session. Public signup always creates a user.
 
@@ -82,7 +88,7 @@ Import `docs/greetings.postman_collection.json`. Set `baseUrl`, sign up, then lo
 | Phase | Result |
 | --- | --- |
 | 0–3 · Foundation, accounts, contacts, templates | Implemented locally, including signup defaults, role checks, Excel/CSV validation, personalized previews and signed unsubscribe links. |
-| 4–6 · Scheduling, delivery and birthdays | Implemented with persistent jobs, expiring leases, timezones, retries and delivery logs. Sandbox inbox receipt still needs credentials. |
+| 4–6 · Scheduling, delivery and birthdays | Verified end to end. The sandbox owner confirmed both scheduled greetings and the automated birthday greeting in the Mailtrap inbox on December 11, 2026. |
 | 7–9 · Interface, API and tests | Built 11 responsive pages. Both Jest suites passed with 38 tests, zero failed and zero skipped. Tests use an isolated replica set and a mock SMTP transport. |
 | 10 · Deployment preparation | Express serves UI and API together, accepts the host-assigned port, initializes indexes, reports health and supports HTTPS cookies and shutdown. Public deployment is pending. |
 | 11 · Local verification | Chrome checks covered signup, login, uploading the sample, editing, preview, scheduling, pause/resume, send-now, birthdays, logs, mobile navigation and administrator views. A separate MongoDB stop/start check recovered a queued record. |
@@ -91,4 +97,10 @@ Run `npm.cmd test` to repeat the automated checks. Use `npm.cmd run generate-sam
 
 **Deployment.** Use a long-running Node 24 web service with Atlas. Build with `npm ci --omit=dev`, start with `npm start`, set the variables above in the host's environment, and use `/health` for readiness. Verify outbound sandbox SMTP on the chosen host. Render's free web service sleeps after 15 idle minutes and blocks outbound ports 25, 465 and 587. A sleeping instance cannot run scheduled work. Railway limits SMTP to Pro and above. A continuously running free deployment with verified SMTP remains unconfirmed. [Render free-service limits](https://render.com/docs/free) · [Render environment variables](https://render.com/docs/configure-environment-variables) · [Railway outbound networking](https://docs.railway.com/networking/outbound-networking)
 
-**Remaining submission work for December 11–12.** Verify an actual email and unsubscribe link in your Mailtrap inbox. Configure Atlas and verify the chosen public host with your approval. Connect your existing GitHub repository and share it when ready. Record the five-minute demonstration using a small recipient selection and the sandbox delivery log.
+**Email delivery verification — complete.** Inbox search `Sandbox check 20261211-141423` identifies three messages: scheduled greetings for Mira and Arun, plus Mira’s birthday greeting. Personalization and unsubscribe handling were verified locally. Mira’s first scheduled greeting recorded `SMTP response 550`. The log retained only the code, so the exact reason is unknown. The worker marked that job failed. A manually triggered, single-recipient recovery schedule delivered Mira’s greeting and produced a separate sent record. The original failed record remains as history.
+
+**Local background processing.** Normal local operation was restored with `JOBS_ENABLED=true` and Mailtrap Email Sandbox. Before restart, all four schedules were inactive, all four jobs were terminal (three sent, one failed), and there were no manual requests or unfinished occurrences. For future restarts after a pause, review all workspaces again. Previously queued jobs survive schedule pauses. The worker processes up to 50 jobs per batch and can run multiple batches against the same monthly quota.
+
+**Atlas verification.** Atlas confirmed the authenticated user was `wisflux_app` with a single role, `readWrite` on `greetings`. The six collections and their 17 indexes (including six default `_id` indexes), a transactional read and the Express health endpoint all passed. Jobs and SMTP were disabled during the check. Rerun `node scripts/verify-atlas.js` after future credential or schema changes.
+
+**Remaining submission work for December 11–12.** Verify the chosen public host with your approval, including persistent scheduling, outbound sandbox SMTP and public HTTPS unsubscribe links. Connect your existing GitHub repository and share it when ready. Record the five-minute demonstration using a small recipient selection and the sandbox delivery log.

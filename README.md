@@ -4,8 +4,7 @@ A full-stack application for managing contacts, creating personalized email temp
 
 ![Node.js](https://img.shields.io/badge/Node.js-24-43853D?style=flat-square) ![Express](https://img.shields.io/badge/Express-5-333333?style=flat-square) ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=flat-square) ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square)
 
-**[Live application](https://wisflux-email-greetings.onrender.com/)** · [Health endpoint](https://wisflux-email-greetings.onrender.com/health) · [Sample Excel file](samples/contacts.xlsx) · [Postman collection](docs/greetings.postman_collection.json)
-
+**[Live application](https://wisflux-email-greetings.onrender.com/)** · [Health endpoint](https://wisflux-email-greetings.onrender.com/health) 
 ## Features
 
 - User authentication with JWT, password hashing and role-based access.

@@ -4,7 +4,7 @@ A full-stack application for managing contacts, creating personalized email temp
 
 ![Node.js](https://img.shields.io/badge/Node.js-24-43853D?style=flat-square) ![Express](https://img.shields.io/badge/Express-5-333333?style=flat-square) ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=flat-square) ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square)
 
-**[Live application](https://wisflux-email-greetings.onrender.com/)** · [Health endpoint](https://wisflux-email-greetings.onrender.com/health) · [Sample Excel file](samples/contacts.xlsx) · [Postman collection](docs/greetings.postman_collection.json)
+**[Live application](https://wisflux-email-greetings.onrender.com/)** · [Health endpoint](https://wisflux-email-greetings.onrender.com/health) · [Sample Excel file](samples/contacts.xlsx) · [Demo Excel file](samples/demo_contacts.xlsx) · [Postman collection](docs/greetings.postman_collection.json)
 
 ## Features
 
@@ -15,6 +15,16 @@ A full-stack application for managing contacts, creating personalized email temp
 - Persistent email queue, automatic retries and delivery logs with filters.
 - Admin dashboard, registered users and system-wide delivery history.
 - **Bonus:** Automatic birthday greetings and cloud deployment, both verified on the live application.
+
+## Sample Files and API Documentation
+
+| Resource | Description | Download |
+|---|---|---|
+| `contacts.xlsx` | Original 320-row testing workbook for import and validation. | [Download Excel](https://raw.githubusercontent.com/Dhitimahajan/Scheduled-Email-Greeting-Notification-System/main/samples/contacts.xlsx) |
+| `demo_contacts.xlsx` | Smaller workbook used in the project demonstration. | [Download Demo Excel](https://raw.githubusercontent.com/Dhitimahajan/Scheduled-Email-Greeting-Notification-System/main/samples/demo_contacts.xlsx) |
+| `greetings.postman_collection.json` | REST API documentation and testing collection. | [Download Postman Collection](https://raw.githubusercontent.com/Dhitimahajan/Scheduled-Email-Greeting-Notification-System/main/docs/greetings.postman_collection.json) |
+
+The Excel workbooks belong in `samples/` and the Postman collection in `docs/`. The demo video is provided separately with the assignment submission.
 
 ## Technology Stack
 
@@ -72,7 +82,7 @@ src/
   server.js     # Startup and background processing
 public/         # Frontend pages, styles and scripts
 scripts/        # Local setup, admin promotion and verification
-samples/        # Sample Excel workbook
+samples/        # Original and demo Excel workbooks
 docs/          # Postman collection
 tests/         # Automated tests
 vendor/         # Bundled SheetJS dependency
@@ -186,8 +196,6 @@ The admin dashboard showed three successful hosted deliveries in total, zero pen
 The application is deployed on **Render Free** with **MongoDB Atlas (M0, Mumbai)** using `render.yaml`. Atlas connectivity and SMTP on port 2525 with STARTTLS were verified, including actual scheduled and birthday email delivery to Mailtrap Sandbox.
 
 To reproduce deployment, connect the repository to Render using the Blueprint, supply private environment variables, allow Render's outbound IP ranges in Atlas, configure the public HTTPS base URL and verify `/health`. Keep jobs disabled until SMTP and queue safety are confirmed.
-
-**Demo video:** Pending recording and submission.
 
 ## Assumptions and Known Limitations
 

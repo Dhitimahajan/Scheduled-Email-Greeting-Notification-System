@@ -1,4 +1,4 @@
-# Scheduled Email Greeting & Notification System 1
+# Scheduled Email Greeting & Notification System 
 
 A full-stack application for managing contacts, creating personalized email templates, and automating scheduled greetings and notifications. Developed as an internship assignment for **Wisflux Tech Labs**.
 
